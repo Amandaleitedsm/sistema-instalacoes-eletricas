@@ -1,0 +1,8 @@
+<div class="app-layout" [class.sidebar-fechado]="isRetratilFechado">
+
+    <app-sidebar *ngIf="mostrarSidebar" [fechado]="isRetratilFechado" (onToggle)="toggleSidebar()"></app-sidebar>
+
+    <main class="main-router-container">
+        <router-outlet></router-outlet>
+    </main>
+</div>

@@ -1,0 +1,190 @@
+/* ========================= */
+/* Sidebar */
+/* ========================= */
+
+:host {
+  display: block;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 230px;
+  height: 100vh;
+  background-color: #1e293b;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 6px 0px 10px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+  transition: width .3s ease;
+}
+
+/* ========================= */
+/* Botão hambúrguer */
+/* ========================= */
+
+.btn-toggle {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 20px;
+  text-align: left;
+  width: 100%;
+}
+
+.btn-toggle:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ========================= */
+/* Logo */
+/* ========================= */
+
+.logo-area {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.1rem;
+  color: var(--primary-color);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+/* ========================= */
+/* Menu */
+/* ========================= */
+
+.menu {
+  background-color: var(--bg-main);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  gap: 8px;
+  flex: 1;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 24px;
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 500;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.menu-item:hover,
+.menu-item.active {
+  background-color: rgba(245,158,11,.1);
+  color: var(--primary-color);
+  border-left: 4px solid var(--primary-color);
+}
+
+.menu-item.logout {
+  margin-top: auto;
+  color: #ef4444;
+}
+
+/* ========================= */
+/* Dropdown */
+/* ========================= */
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  cursor: pointer;
+}
+
+.arrow {
+  font-size: .8rem;
+  transition: transform .3s;
+}
+
+.arrow.girar {
+  transform: rotate(180deg);
+}
+
+/* ========================= */
+/* Submenu */
+/* ========================= */
+
+.submenu {
+  background-color: var(--bg-main);
+  display: flex;
+  flex-direction: column;
+  padding-left: 28px;
+}
+
+.submenu-rule {
+  display: flex;
+  align-items: center;
+  height: 2rem;
+  padding-left: 7px;
+}
+
+.submenu-item {
+  color: #94a3b8;
+  text-decoration: none;
+  padding: 10px 0;
+  font-size: .9rem;
+  transition: .2s;
+}
+
+.submenu-rule:hover,
+.submenu-rule.active {
+  background-color: rgba(245,158,11,.1);
+  color: var(--primary-color);
+  border-left: 4px solid var(--primary-color);
+}
+
+/* ========================= */
+/* Ícones */
+/* ========================= */
+
+.fa-solid {
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* ========================= */
+/* Sidebar fechada */
+/* ========================= */
+
+.sidebar.fechado {
+  width: 70px;
+}
+
+/* Centraliza todos os itens */
+
+.sidebar.fechado .menu-item,
+.sidebar.fechado .dropdown-toggle {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+/* Esconde apenas os textos */
+
+.sidebar.fechado .menu-item span {
+  display: none;
+}
+
+/* Esconde seta e submenu */
+
+.sidebar.fechado .arrow,
+.sidebar.fechado .submenu {
+  display: none !important;
+}
+
+/* Remove espaçamentos extras */
+
+.sidebar.fechado .fa-solid {
+  margin: 0;
+}

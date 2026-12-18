@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Application/">
+    <Project Path="Application/Application.csproj" Id="59a800fa-6788-499c-b869-587cb63ff8df" />
+  </Folder>
+  <Folder Name="/Domain/">
+    <Project Path="Domain/Domain.csproj" Id="17bd947f-77b2-42dd-93be-652ab70de845" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="Infrastructure/Infrastructure.csproj" Id="33bd992f-cf01-43e2-891d-4e68acef5935" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <Project Path="API/API.csproj" Id="55d2c28c-717c-4d67-84da-841aa9daf4cb" />
+  </Folder>
+</Solution>

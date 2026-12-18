@@ -1,0 +1,21 @@
+<header class="topbar">
+  <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Pesquisar clientes, orçamentos...">
+  </div>
+  <div class="user-profile-area">
+      <div class="notification-icon">
+          <i class="fa-regular fa-bell"></i>
+          <span class="badge" *ngIf="temNotificacoes"></span>
+      </div>
+      <div class="user-info">
+          <div class="user-avatar-placeholder">
+              <span>{{ usuarioIniciais | profile }}</span>
+          </div>
+          <div class="user-details">
+              <span class="user-name">{{ usuarioNome }}</span>
+              <span class="user-role">{{ funcao }}</span>
+          </div>
+      </div>
+  </div>
+</header>

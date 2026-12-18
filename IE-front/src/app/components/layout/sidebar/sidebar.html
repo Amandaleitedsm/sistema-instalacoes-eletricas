@@ -1,0 +1,79 @@
+<aside class="sidebar" [class.fechado]="fechado">
+  <button class="btn-toggle" (click)="alternar()">☰</button>
+
+  <nav class="menu">
+    <a
+      routerLink="/dashboard"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="menu-item">
+      <i class="fa-solid fa-chart-pie"></i> <span>Painel</span>
+    </a>
+    <a
+      routerLink="/agenda"
+      routerLinkActive="active"
+      class="menu-item">
+      <i class="fa-solid fa-calendar-days"></i> <span>Agenda</span>
+    </a>
+    <a
+      routerLink="/clientes"
+      routerLinkActive="active"
+      class="menu-item">
+      <i class="fa-solid fa-users"></i> <span>Clientes</span>
+    </a>
+    <a
+      routerLink="/orcamentos"
+      routerLinkActive="active"
+      class="menu-item">
+      <i class="fa-solid fa-file-invoice-dollar"></i> <span>Orçamentos</span>
+    </a>
+
+    <!-- CATÁLOGO (Submenu) -->
+    <div class="menu-dropdown-wrapper">
+      <a
+      (click)="toggleCatalogo($event)"
+      class="menu-item dropdown-toggle"
+      [class.submenu-aberto]="menuCatalogoAberto">
+        <i class="fa-solid fa-boxes-stacked"></i>
+        <span>Catálogo</span>
+        <i class="fa-solid fa-chevron-down arrow" [class.girar]="menuCatalogoAberto"></i>
+      </a>
+      <div class="submenu" *ngIf="menuCatalogoAberto && !fechado">
+        <div class="submenu-rule">
+          <a routerLink="/catalogo/servicos" routerLinkActive="active" class="submenu-item">Serviços</a>
+        </div>
+        <div class="submenu-rule">
+          <a routerLink="/catalogo/materiais" routerLinkActive="active" class="submenu-item">Materiais</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMINISTRAÇÃO (Submenu) -->
+    <div class="menu-dropdown-wrapper">
+      <a (click)="toggleAdministracao($event)" class="menu-item dropdown-toggle" [class.submenu-aberto]="menuAdministracaoAberto">
+        <i class="fa-solid fa-gears"></i>
+        <span>Administração</span>
+        <i class="fa-solid fa-chevron-down arrow" [class.girar]="menuAdministracaoAberto"></i>
+      </a>
+      <div class="submenu" *ngIf="menuAdministracaoAberto && !fechado">
+        <div class="submenu-rule">
+          <a routerLink="/administracao/usuarios" routerLinkActive="active" class="submenu-item">Usuários</a>
+        </div>
+        <div class="submenu-rule">
+          <a routerLink="/administracao/auxiliares" routerLinkActive="active" class="submenu-item">Cadastros auxiliares</a>
+        </div>
+        <div class="submenu-rule">
+          <a routerLink="/administracao/configuracoes" routerLinkActive="active" class="submenu-item">Configurações</a>
+        </div>
+      </div>
+    </div>
+
+    <a routerLink="/perfil" routerLinkActive="active" class="menu-item">
+      <i class="fa-solid fa-user-gear"></i> <span>Perfil</span>
+    </a>
+
+    <a (click)="logout()" class="menu-item logout">
+      <i class="fa-solid fa-right-from-bracket"></i> <span>Sair</span>
+    </a>
+  </nav>
+</aside>

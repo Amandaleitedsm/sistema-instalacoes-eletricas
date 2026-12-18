@@ -1,0 +1,41 @@
+<div class="panel-box">
+    <div class="panel-header">
+        <h3>Últimos Orçamentos</h3>
+        <button class="btn-primary" (click)="novoOrcamento()">
+            <i class="fa-solid fa-plus"></i> Novo Orçamento
+        </button>
+    </div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Serviço</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th>Valor Total</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of ultimosOrcamentos">
+                    <td>{{ item.nomeCliente }}</td>
+                        <td>{{ item.descricaoSolicitacao | slice:0:45 }}...</td> <!-- Corta se for muito longo -->
+                        <td>{{ item.dataEmissao | dateBr }}</td>
+                        <td>
+                          <span class="badge" [ngClass]="item.statusOrcamento.toLowerCase()">
+                            {{ item.statusOrcamento }}
+                          </span>
+                        </td>
+                        <td>{{ item.valorTotalGeral | moeda }}</td>
+                        <td>
+                          <button class="btn-acao" title="Ver Detalhes"><i class="fa-solid fa-eye"></i></button>
+                        </td>
+                </tr>
+                <tr *ngIf="ultimosOrcamentos.length === 0">
+                    <td colspan="5" class="empty-state">Nenhum registro encontrado.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

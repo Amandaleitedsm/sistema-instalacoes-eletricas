@@ -1,0 +1,86 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.panel-box {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    padding: 24px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+th {
+    color: var(--text-light);
+    font-weight: 600;
+    background-color: #f8fafc;
+}
+
+.btn-acao {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: #64748b; /* Cor neutra para o ícone */
+  transition: all 0.2s ease-in-out;
+}
+
+/* Garante que o ícone interno também fique sem fundo */
+.btn-acao i {
+  background: transparent !important;
+}
+
+/* Efeito ao passar o mouse (hover) e ao clicar (active) */
+.btn-acao:hover {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  color: #0f172a;
+}
+
+.btn-acao:active {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+}

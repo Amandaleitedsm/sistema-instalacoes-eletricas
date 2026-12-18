@@ -1,0 +1,51 @@
+<!-- <div class="panel-box">
+
+    <div class="panel-header">
+        <h3>Próximas Visitas</h3>
+
+        <button class="btn-secondary"
+                routerLink="/agenda">
+            Ver agenda
+        </button>
+    </div>
+
+    <div class="visitas-list">
+
+        <div class="visita-card"
+             *ngFor="let visita of proximasVisitas">
+
+            <div class="horario">
+                {{ visita.horario }}
+            </div>
+
+            <div class="cliente-icon">
+                <i class="fa-solid"
+                   [ngClass]="obterIconeCliente(visita.tipoVisita)">
+                </i>
+            </div>
+
+            <div class="dados">
+                <span class="cliente">
+                    {{ visita.nomeCliente }}
+                </span>
+
+                <span class="descricao">
+                    {{ visita.descricao }}
+                </span>
+            </div>
+
+            <button class="btn-tipo"
+                    [ngClass]="obterClasseBotao(visita.tipoVisita)"
+                    (click)="abrirVisita(visita.id)">
+
+                <i class="fa-solid"
+                   [ngClass]="obterIconeAcao(visita.tipoVisita)">
+                </i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div> -->

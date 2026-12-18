@@ -1,0 +1,30 @@
+<section class="metrics-grid">
+  <div class="card-metric blue">
+      <div class="metric-icon blue"><i class="fa-solid fa-file-invoice"></i></div>
+      <div class="metric-info">
+        <p>{{ metrics.totalOrcamentosPendentes }}</p>
+        <h3>Orçamentos Pendentes</h3>
+      </div>
+  </div>
+  <div class="card-metric yellow">
+      <div class="metric-icon yellow"><i class="fa-solid fa-calendar"></i></div>
+      <div class="metric-info">
+        <p>{{ metrics.visitasAgendadasHoje }}</p>
+        <h3>Visitas Agendadas Hoje</h3>
+      </div>
+  </div>
+  <div class="card-metric pink">
+      <div class="metric-icon pink"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+      <div class="metric-info">
+        <p>{{ metrics.servicosAndamento }}</p>
+        <h3>Serviços em Andamento</h3>
+      </div>
+  </div>
+  <div class="card-metric green">
+      <div class="metric-icon green"><i class="fa-solid fa-wallet"></i></div>
+      <div class="metric-info">
+        <p>{{ metrics.faturamentoPrevisto | moeda }}</p>
+        <h3>Faturamento do Mês</h3>
+      </div>
+  </div>
+</section>

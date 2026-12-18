@@ -1,0 +1,21 @@
+# .NET / Visual Studio
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+**/*.suo
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+# Angular / Node
+**/node_modules/
+**/dist/
+**/.angular/
+**/*.log
+
+# Variáveis de ambiente e segredos
+**/.env
+**/.env.*
+
+# Windows
+Thumbs.db
