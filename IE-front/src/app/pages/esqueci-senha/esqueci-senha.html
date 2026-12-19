@@ -1,0 +1,21 @@
+<div class="esqueci-senha-container">
+  <div class="esqueci-senha-box">
+
+    <h2>Código de recuperação</h2>
+
+    <form (ngSubmit)="enviarCodigo()" class="form-esqueci-senha">
+      <div class="input-group">
+        <label for="email">Digite o E-mail cadastrado no sistema</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Digite o e-mail"
+          [(ngModel)]="email">
+      </div>
+
+      <button type="submit" class="btn-esqueci-senha" >Enviar código</button>
+    </form>
+  </div>
+</div>
+

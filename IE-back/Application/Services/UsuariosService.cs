@@ -64,7 +64,7 @@ namespace Application.Services
                     throw new ArgumentNullException("Nome inválido para criação.");
                 entity.AtualizarNome(dto.Nome);
             }
-            if (!string.IsNullOrWhiteSpace(dto.Email))
+            if (!string.IsNullOrWhiteSpace(dto.Senha))
             {
                 if (!DataValidation.SenhaValida(dto.Senha))
                     throw new ArgumentNullException("Senha inválida para criação.");

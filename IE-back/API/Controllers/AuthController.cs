@@ -1,4 +1,6 @@
-﻿using Infrastructure;
+﻿using Application.DTO.Auth;
+using Application.Interfaces.Services;
+using Infrastructure;
 using Infrastructure.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -12,11 +14,13 @@ namespace API.Controllers
     {
         private readonly AppDbContext _context;
         private readonly TokenService _tokenService;
+        private readonly IAuthService _authService;
 
-        public AuthController(AppDbContext context, TokenService tokenService)
+        public AuthController(AppDbContext context, TokenService tokenService, IAuthService authService)
         {
             _context = context;
             _tokenService = tokenService;
+            _authService = authService;
         }
 
         [HttpPost("login")]
@@ -43,7 +47,44 @@ namespace API.Controllers
                 usuario = new { usuario.Nome, usuario.Email, usuario.Role }
             });
         }
-    }
 
+        [AllowAnonymous]
+        [HttpPost("esqueci-senha")]
+        public async Task<IActionResult> EsqueciSenha([FromBody] EsqueciSenhaDTO dto)
+        {
+            await _authService.SolicitarCodigoResetAsync(dto);
+            return Ok(new { mensagem = "Se o e-mail estiver cadastrado, enviamos um código de recuperação." });
+        }
+
+        [AllowAnonymous]
+        [HttpPost("validar-codigo")]
+        public async Task<IActionResult> ValidarCodigo([FromBody] ValidarCodigoDTO dto)
+        {
+            var valido = await _authService.ValidarCodigoAsync(dto);
+            if (!valido)
+                return BadRequest(new { mensagem = "Código inválido ou expirado." });
+
+            return Ok(new { valido = true });
+        }
+
+        [AllowAnonymous]
+        [HttpPost("redefinir-senha")]
+        public async Task<IActionResult> RedefinirSenha([FromBody] RedefinirSenhaDTO dto)
+        {
+            try
+            {
+                await _authService.RedefinirSenhaAsync(dto);
+                return Ok(new { mensagem = "Senha redefinida com sucesso." });
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { mensagem = ex.Message });
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return BadRequest(new { mensagem = ex.Message });
+            }
+        }
+    }
     public record LoginDto(string Email, string Senha);
 }

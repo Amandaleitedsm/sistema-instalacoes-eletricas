@@ -1,0 +1,44 @@
+<div class="redefinir-senha-container">
+  <div class="redefinir-senha-box">
+
+    <h2>Redefinir senha</h2>
+    <form (ngSubmit)="redefinirSenha()" #form="ngForm">
+      <div class="input-group">
+        <label for="senha">Nova senha</label>
+        <input
+          id="senha"
+          name="senha"
+          type="password"
+          [ngModel]="senha()"
+          (ngModelChange)="senha.set($event)"
+          required
+          minlength="6"
+        />
+      </div>
+
+      <div class="input-group last">
+        <label for="senhaConfirmada">Confirmar senha</label>
+        <input
+          id="senhaConfirmada"
+          name="senhaConfirmada"
+          type="password"
+          [ngModel]="senhaConfirmada()"
+          (ngModelChange)="senhaConfirmada.set($event)"
+          required
+        />
+        @if (senhasNaoCoincidem()) {
+          <p class="erro-validacao">As senhas não coincidem</p>
+        }
+
+        @if (erro()) {
+          <p class="erro-validacao">{{ erro() }}</p>
+        }
+        </div>
+
+      <button type="submit" [disabled]="enviando() || form.invalid || senhasNaoCoincidem()" class="btn-redefinir-senha">
+        {{ enviando() ? 'Salvando...' : 'Redefinir senha' }}
+      </button>
+    </form>
+  </div>
+</div>
+

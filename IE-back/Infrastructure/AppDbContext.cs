@@ -20,6 +20,7 @@ namespace Infrastructure
         public DbSet<OrcamentoServicos> OrcamentoServicos { get; set; }
         public DbSet<RegrasDeslocamento> RegrasDeslocamento { get; set; }
         public DbSet<Usuarios> Usuarios { get; set; }
+        public DbSet<ResetSenhaCodigos> ResetSenhaCodigos { get; set; }
 
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
@@ -47,6 +48,7 @@ namespace Infrastructure
             modelBuilder.Entity<FaturamentoParcelas>().ToTable("faturamento_parcelas");
             modelBuilder.Entity<AgendaVisitas>().ToTable("agenda_visitas");
             modelBuilder.Entity<Usuarios>().ToTable("usuarios");
+            modelBuilder.Entity<ResetSenhaCodigos>().ToTable("reset_senha_codigos");
 
             // 2. Definir chave primária (se o nome não seguir o padrão Id)
             modelBuilder.Entity<NiveisDificuldade>().HasKey(nd => nd.IdDificuldade);
@@ -64,6 +66,7 @@ namespace Infrastructure
             modelBuilder.Entity<FaturamentoParcelas>().HasKey(fp => fp.IdParcela);
             modelBuilder.Entity<AgendaVisitas>().HasKey(av => av.IdVisita);
             modelBuilder.Entity<Usuarios>().HasKey(u => u.IdUsuario);
+            modelBuilder.Entity<ResetSenhaCodigos>().HasKey(rs => rs.IdReset);
 
 
 
@@ -170,6 +173,12 @@ namespace Infrastructure
                .WithMany(rd => rd.CustosAdicionais)
                .HasForeignKey(oca => oca.IdDeslocamento)
                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<ResetSenhaCodigos>()
+                .HasOne(r => r.Usuario)
+                .WithMany()
+                .HasForeignKey(r => r.UsuarioId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             // 4. CONVERSÕES
             modelBuilder.Entity<CatalogoMateriais>()

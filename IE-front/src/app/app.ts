@@ -12,22 +12,24 @@ import { filter } from 'rxjs/operators';
 })
 export class App {
   protected readonly title = signal('IE-front');
-  mostrarSidebar = true;
-  isRetratilFechado = false;
-  private rotasSemSidebar = ['/login'];
+  mostrarSidebar = signal(false);
+  isRetratilFechado = signal(true);
+
+  private readonly rotasSemSidebar = ['/login', '/esqueci-senha', '/verificar-codigo', '/redefinir-senha'];
 
   constructor(private router: Router) {
-    this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).forEach((event: any) => {
-      this.mostrarSidebar = !this.rotasSemSidebar.includes(event.url);
-      this.isRetratilFechado = false; // Reseta ao mudar de página
-    });
+    this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe((event) => {
+        const urlLimpa = event.urlAfterRedirects.split('?')[0].split('#')[0];
+        const deveEsconder = this.rotasSemSidebar.some((rota) => urlLimpa.startsWith(rota));
+
+        this.mostrarSidebar.set(!deveEsconder);
+        this.isRetratilFechado.set(true); // Fecha ao trocar de rota
+      });
   }
 
-  // Função para alternar o estado do menu retrátil
   toggleSidebar() {
-    this.isRetratilFechado = !this.isRetratilFechado;
+    this.isRetratilFechado.update((v) => !v);
   }
 }
-

@@ -498,6 +498,40 @@ namespace Infrastructure.Migrations
                     b.ToTable("regras_deslocamento", (string)null);
                 });
 
+            modelBuilder.Entity("Domain.Entities.ResetSenhaCodigos", b =>
+                {
+                    b.Property<int>("IdReset")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdReset"));
+
+                    b.Property<string>("CodigoHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("Expiracao")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("TentativasRestantes")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Usado")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("IdReset");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("reset_senha_codigos", (string)null);
+                });
+
             modelBuilder.Entity("Domain.Entities.Usuarios", b =>
                 {
                     b.Property<int>("IdUsuario")
@@ -688,6 +722,17 @@ namespace Infrastructure.Migrations
                     b.Navigation("Cliente");
 
                     b.Navigation("EnderecosClientes");
+                });
+
+            modelBuilder.Entity("Domain.Entities.ResetSenhaCodigos", b =>
+                {
+                    b.HasOne("Domain.Entities.Usuarios", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("Domain.Entities.CatalogoMateriais", b =>

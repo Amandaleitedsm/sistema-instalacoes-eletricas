@@ -119,6 +119,7 @@ builder.Services.AddScoped<IOrcamentoServicosRepository, OrcamentoServicosReposi
 builder.Services.AddScoped<IOrcamentosRepository, OrcamentosRepository>();
 builder.Services.AddScoped<IRegrasDeslocamentoRepository, RegrasDeslocamentoRepository>();
 builder.Services.AddScoped<IUsuariosRepository, UsuariosRepository>();
+builder.Services.AddScoped<IResetSenhaCodigosRepository, ResetSenhaCodigosRepository>();
 
 // 5. Injeção de Dependências - Services
 builder.Services.AddScoped<INiveisDificuldadeService, NiveisDificuldadeService>();
@@ -136,6 +137,7 @@ builder.Services.AddScoped<IOrcamentoServicosService, OrcamentoServicosService>(
 builder.Services.AddScoped<IOrcamentosService, OrcamentosService>();
 builder.Services.AddScoped<IRegrasDeslocamentoService, RegrasDeslocamentoService>();
 builder.Services.AddScoped<IUsuariosServices, UsuariosService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<TokenService>();
 
 builder.Services.AddCors(options =>
