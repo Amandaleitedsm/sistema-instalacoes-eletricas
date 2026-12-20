@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { RecuperacaoSenhaService } from '../../core/services/recuperacao-senha.service';
 
 @Component({
   selector: 'app-esqueci-senha',
@@ -18,7 +19,8 @@ export class EsqueciSenha {
 
   constructor(
     private router: Router,
-    private http: HttpClient
+    private http: HttpClient,
+    private readonly recuperacao: RecuperacaoSenhaService
   ) {}
 
   enviarCodigo() {
@@ -35,9 +37,8 @@ export class EsqueciSenha {
     this.http.post(urlApi, payload).subscribe({
       next: () => {
         this.enviando.set(false);
-        this.router.navigate(['/verificar-codigo'], {
-          queryParams: { email: emailLimpo }
-        });
+        this.recuperacao.setEmail(emailLimpo)
+        this.router.navigate(['/verificar-codigo']);
       },
       error: (err) => {
         console.error('Falha ao solicitar recuperação de senha:', err);

@@ -2,6 +2,7 @@ import { Component, OnInit, computed, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { RecuperacaoSenhaService } from '../../core/services/recuperacao-senha.service';
 
 @Component({
   selector: 'app-redefinir-senha',
@@ -10,11 +11,9 @@ import { HttpClient } from '@angular/common/http';
   templateUrl: './redefinir-senha.html',
   styleUrl: './redefinir-senha.css'
 })
-export class RedefinirSenha implements OnInit {
+export class RedefinirSenha {
   senha = signal('');
   senhaConfirmada = signal('');
-  email = '';
-  codigo = '';
 
   erro = signal('');
   enviando = signal(false);
@@ -26,15 +25,10 @@ export class RedefinirSenha implements OnInit {
   });
 
   constructor(
-    private route: ActivatedRoute,
+    private readonly recuperacao: RecuperacaoSenhaService,
     private router: Router,
     private http: HttpClient
   ) {}
-
-  ngOnInit() {
-    this.email = this.route.snapshot.queryParamMap.get('email') ?? '';
-    this.codigo = this.route.snapshot.queryParamMap.get('codigo') ?? '';
-  }
 
   redefinirSenha() {
     const senhaLimpa = this.senha().trim();
@@ -51,8 +45,8 @@ export class RedefinirSenha implements OnInit {
 
     const urlApi = 'https://localhost:7116/api/Auth/redefinir-senha';
     const payload = {
-      email: this.email,
-      codigo: this.codigo,
+      email: this.recuperacao.email(),
+      codigo: this.recuperacao.codigo(),
       novaSenha: senhaLimpa
     };
 

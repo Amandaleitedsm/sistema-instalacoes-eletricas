@@ -2,6 +2,7 @@ import { Component, OnInit, computed, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { RecuperacaoSenhaService } from '../../core/services/recuperacao-senha.service';
 
 @Component({
   selector: 'app-verificar-codigo',
@@ -10,29 +11,22 @@ import { HttpClient } from '@angular/common/http';
   templateUrl: './verificar-codigo.html',
   styleUrl: './verificar-codigo.css'
 })
-export class VerificarCodigo implements OnInit {
+export class VerificarCodigo {
   codigo = '';
   erro = signal('');
   enviando = signal(false);
-  email = signal('');
-  emailMascarado = computed(() => mascararEmail(this.email()));
+  emailMascarado = computed(() => mascararEmail(this.recuperacao.email()));
 
   constructor(
-    private route: ActivatedRoute,
     private router: Router,
-    private http: HttpClient
+    private http: HttpClient,
+    private readonly recuperacao: RecuperacaoSenhaService
   ) {}
-
-  ngOnInit() {
-    const emailParam = this.route.snapshot.queryParamMap.get('email') ?? '';
-    this.email.set(emailParam);
-  }
 
   verificarCodigo() {
     const codigoLimpo = this.codigo.trim();
-    const emailAtual = this.email().trim();
 
-    if (!emailAtual || !codigoLimpo || this.enviando()) {
+    if (!codigoLimpo || this.enviando()) {
       this.erro.set('Informe o código enviado para o seu e-mail.');
       return;
     }
@@ -42,17 +36,15 @@ export class VerificarCodigo implements OnInit {
 
     const urlApi = 'https://localhost:7116/api/Auth/validar-codigo';
     const payload = {
-      email: emailAtual,
+      email: this.recuperacao.email(),
       codigo: codigoLimpo
     };
 
     this.http.post<any>(urlApi, payload).subscribe({
       next: (res) => {
         this.enviando.set(false);
-        // Se tiver tela de redefinir senha, troque para '/redefinir-senha'
-        this.router.navigate(['/redefinir-senha'], {
-          queryParams: res?.codigo ? { token: res.codigo } : undefined
-        });
+        this.recuperacao.setCodigo(codigoLimpo);
+        this.router.navigate(['/redefinir-senha']);
       },
       error: (err) => {
         console.error('Falha ao verificar o código:', err);
