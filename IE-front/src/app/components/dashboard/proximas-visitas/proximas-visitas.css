@@ -1,0 +1,139 @@
+.panel-box {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.visitas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.visita-card {
+  display: grid;
+  grid-template-columns: 96px 40px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #eef2f6;
+  border-radius: 10px;
+  background-color: #fafbfc;
+}
+
+.data {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+  background-color: #e2e8f0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.cliente-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  flex-shrink: 0;
+}
+
+.dados {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.cliente,
+.descricao {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cliente {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.descricao {
+  font-size: 0.83rem;
+  color: #64748b;
+}
+
+/* Complemento do .empty-state que você já tem */
+.empty-state {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  background-color: #fafbfc;
+}
+
+.empty-state i {
+  font-size: 1.35rem;
+  font-style: normal;
+}
+
+.empty-state p {
+  font-size: 14px;
+  font-style: normal;
+}
+
+@media (max-width: 600px) {
+  .visita-card {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "icon data"
+      "dados dados";
+  }
+
+  .cliente-icon { grid-area: icon; }
+  .data { grid-area: data; width: fit-content; justify-self: end; }
+  .dados { grid-area: dados; }
+}

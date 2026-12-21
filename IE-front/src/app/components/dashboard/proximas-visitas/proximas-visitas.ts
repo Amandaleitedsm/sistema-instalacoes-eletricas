@@ -1,56 +1,70 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TipoVisita } from '../../../shared/enums/tipo-visita.enum';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { AgendaVisitasService } from '../../../core/services/agenda-visitas.service';
+import { AgendaVisitas } from '../../../models/agenda-visitas.model';
+import { TipoVisita } from '../../../shared/enums/tipo-visita.enum';
+import { CommonModule } from '@angular/common';
+import { ClientesService } from '../../../core/services/clientes.service';
 
 @Component({
   selector: 'app-proximas-visitas',
-  imports: [
-    CommonModule
-  ],
   templateUrl: './proximas-visitas.html',
   styleUrl: './proximas-visitas.css',
+  imports: [ CommonModule ]
 })
 export class ProximasVisitas implements OnInit {
-
-  proximasVisitas: any[] = [];
-
-  constructor(
-
-    private cdr: ChangeDetectorRef,
-    private agendaService: AgendaVisitasService
-  ){};
+  qtd: number = 5;
+  visitas = signal<AgendaVisitas[]>([]);
+  carregando = signal(true);
+  erro = signal('');
 
   ngOnInit(): void {
-    this.obterProximasVisitas();
+    this.carregarVisitas();
   }
 
-  obterProximasVisitas(){
-    this.agendaService.listarProximasVisitas(3).subscribe({
-      next: (resposta: any) => {
-        this.proximasVisitas = resposta;
-        this.cdr.detectChanges();
+  constructor (
+    private readonly agendaService: AgendaVisitasService,
+    private readonly clientesService: ClientesService
+  ){}
+
+  private carregarVisitas(): void {
+    this.carregando.set(true);
+    this.erro.set('');
+
+    this.agendaService.listarProximasVisitas(this.qtd).subscribe({
+      next: (lista) => {
+        this.visitas.set(lista);
+        this.carregando.set(false);
       },
-      error: (erro) => {
-        console.error('Falha na conexão ou Token inválido/expirado:', erro);
-        if (erro.status === 401) {
-          alert('Sessão expirada ou não autenticada. Faça login novamente.');
-        }
-      }
+      error: () => {
+        this.erro.set('Não foi possível carregar as próximas visitas.');
+        this.carregando.set(false);
+      },
     });
   }
 
-  obterIconeAcao(tipo: TipoVisita): string {
+  protected obterNomeCliente (idCliente: number): string {
+    var nomeCliente: string = '';
 
-    switch (tipo) {
-        case TipoVisita.Instalacao:
-            return 'fa-screwdriver-wrench';
-        case TipoVisita.Tecnica:
-            return 'fa-eye';
-        default:
-            return 'fa-circle';
-    }
+    this.clientesService.listarPorId(idCliente).subscribe({
+      next: (res) => {
+        nomeCliente = res.nomeCompleto;
+      },
+      error: (err) => {
+        console.error('Falha ao verificar o código:', err);
+        this.erro.set('Não foi possível buscar o nome do cliente.');
+      }
+    });
+
+    return nomeCliente;
   }
 
-
+  protected obterIconeCliente(tipoVisita: TipoVisita): string {
+    if (tipoVisita == TipoVisita.Instalacao)
+      return "fa-screwdriver-wrench";
+    if (tipoVisita == TipoVisita.Tecnica)
+      return "fa-helmet-safety";
+    return "fa-border-none";
+  }
 }
+
+

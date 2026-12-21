@@ -3,6 +3,7 @@ import { CurrencyUtil } from "../../../shared/Pipes/currency.pipe";
 import { FaturamenteParcelasService } from '../../../core/services/faturamento-parcelas.service';
 import { AgendaVisitasService } from '../../../core/services/agenda-visitas.service';
 import { OrcamentosService } from '../../../core/services/orcamentos.service';
+import { RedirectCommand, Router } from '@angular/router';
 
 @Component({
   selector: 'app-cards',
@@ -19,6 +20,7 @@ export class Cards {
   };
 
   constructor(
+    private router: Router,
     private cdr: ChangeDetectorRef,
     private parcelaService: FaturamenteParcelasService,
     private orcamentosService: OrcamentosService,
@@ -45,6 +47,7 @@ export class Cards {
         console.error('Falha na conexão ou Token inválido/expirado:', erro);
         if (erro.status === 401) {
           alert('Sessão expirada ou não autenticada. Faça login novamente.');
+          this.router.navigate(['/login']);
         }
       }
     });
@@ -61,6 +64,7 @@ export class Cards {
         console.error('Falha na conexão ou Token inválido/expirado:', erro);
         if (erro.status === 401) {
           alert('Sessão expirada ou não autenticada. Faça login novamente.');
+          this.router.navigate(['/login']);
         }
       }
     });
@@ -76,6 +80,7 @@ export class Cards {
         console.error('Falha na conexão ou Token inválido/expirado:', erro);
         if (erro.status === 401) {
           alert('Sessão expirada ou não autenticada. Faça login novamente.');
+          this.router.navigate(['/login']);
         }
       }
     });
@@ -99,6 +104,7 @@ export class Cards {
         console.error('Falha na conexão ou Token inválido/expirado:', erro);
         if (erro.status === 401) {
           alert('Sessão expirada ou não autenticada. Faça login novamente.');
+          this.router.navigate(['/login']);
         }
       }
     });

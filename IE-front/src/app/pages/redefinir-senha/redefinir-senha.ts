@@ -1,8 +1,8 @@
-import { Component, OnInit, computed, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, computed, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
-import { RecuperacaoSenhaService } from '../../core/services/recuperacao-senha.service';
+import { RecuperacaoSenhaStateService } from '../../core/services/recuperacao-senha-state.service';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-redefinir-senha',
@@ -25,9 +25,9 @@ export class RedefinirSenha {
   });
 
   constructor(
-    private readonly recuperacao: RecuperacaoSenhaService,
+    private readonly recuperacao: RecuperacaoSenhaStateService,
     private router: Router,
-    private http: HttpClient
+    private readonly authService: AuthService
   ) {}
 
   redefinirSenha() {
@@ -43,14 +43,7 @@ export class RedefinirSenha {
     this.enviando.set(true);
     this.erro.set('');
 
-    const urlApi = 'https://localhost:7116/api/Auth/redefinir-senha';
-    const payload = {
-      email: this.recuperacao.email(),
-      codigo: this.recuperacao.codigo(),
-      novaSenha: senhaLimpa
-    };
-
-    this.http.post<any>(urlApi, payload).subscribe({
+    this.authService.redefinirSenha(this.recuperacao.email(), this.recuperacao.codigo(), senhaLimpa).subscribe({
       next: () => {
         this.enviando.set(false);
         this.router.navigate(['/login']);

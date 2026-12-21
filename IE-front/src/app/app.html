@@ -1,10 +1,12 @@
-@if (mostrarSidebar()) {
-  <app-sidebar
-  *ngIf="mostrarSidebar()"
-  [fechado]="isRetratilFechado()"
-  (onToggle)="toggleSidebar()"
-/>
-}
-<main [class.sem-sidebar]="!mostrarSidebar()">
-  <router-outlet />
-</main>
+<div class="app-layout">
+  @if (mostrarSidebar()) {
+    <app-sidebar
+      [fechado]="isRetratilFechado()"
+      (onToggle)="toggleSidebar()"
+    />
+  }
+
+  <main class="main-router-container" [class.sem-sidebar]="!mostrarSidebar()">
+    <router-outlet />
+  </main>
+</div>

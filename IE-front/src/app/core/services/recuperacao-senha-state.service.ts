@@ -1,18 +1,18 @@
 import { Injectable, signal } from '@angular/core';
+import { DadosRecuperacaoSenha } from '../../models/recuperacao-senha.model';
+import { HttpClient } from '@angular/common/http';
 
-export interface DadosRecuperacaoSenha {
-  email: string;
-  codigo: string;
-}
+@Injectable({
+  providedIn: 'root'
+})
 
-@Injectable({ providedIn: 'root' })
-export class RecuperacaoSenhaService {
+export class RecuperacaoSenhaStateService {
   private readonly storageKey = 'ie_recuperacao_senha';
 
   readonly email = signal<string>('');
   readonly codigo = signal<string>('');
 
-  constructor() {
+  constructor(private http: HttpClient) {
     this.restaurarSessao();
   }
 

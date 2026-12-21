@@ -1,8 +1,8 @@
-import { Component, OnInit, computed, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, computed, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
-import { RecuperacaoSenhaService } from '../../core/services/recuperacao-senha.service';
+import { RecuperacaoSenhaStateService } from '../../core/services/recuperacao-senha-state.service';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-verificar-codigo',
@@ -15,12 +15,12 @@ export class VerificarCodigo {
   codigo = '';
   erro = signal('');
   enviando = signal(false);
-  emailMascarado = computed(() => mascararEmail(this.recuperacao.email()));
+  emailMascarado = computed(() => mascararEmail(this.recuperacaoSenhaStateService.email()));
 
   constructor(
     private router: Router,
-    private http: HttpClient,
-    private readonly recuperacao: RecuperacaoSenhaService
+    private readonly recuperacaoSenhaStateService: RecuperacaoSenhaStateService,
+    private readonly authService: AuthService
   ) {}
 
   verificarCodigo() {
@@ -34,16 +34,10 @@ export class VerificarCodigo {
     this.enviando.set(true);
     this.erro.set('');
 
-    const urlApi = 'https://localhost:7116/api/Auth/validar-codigo';
-    const payload = {
-      email: this.recuperacao.email(),
-      codigo: codigoLimpo
-    };
-
-    this.http.post<any>(urlApi, payload).subscribe({
+    this.authService.verificarCodigo(this.recuperacaoSenhaStateService.email(), codigoLimpo).subscribe({
       next: (res) => {
         this.enviando.set(false);
-        this.recuperacao.setCodigo(codigoLimpo);
+        this.recuperacaoSenhaStateService.setCodigo(codigoLimpo);
         this.router.navigate(['/redefinir-senha']);
       },
       error: (err) => {

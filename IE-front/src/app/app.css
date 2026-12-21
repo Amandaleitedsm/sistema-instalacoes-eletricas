@@ -1,16 +1,19 @@
-.body {
-  background-color: var(--cor-primaria);
-}
 .app-layout {
-    display: flex;
-    height: 100vh;
-    overflow: hidden;
-    background-color: #f4f6f9;
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f4f6f9;
 }
 
 .main-router-container {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.main-router-container.sem-sidebar {
+  width: 100%;
 }

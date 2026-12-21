@@ -1,9 +1,9 @@
-<!-- <div class="panel-box">
+<div class="panel-box">
 
     <div class="panel-header">
         <h3>Próximas Visitas</h3>
 
-        <button class="btn-secondary"
+        <button class="btn-primary"
                 routerLink="/agenda">
             Ver agenda
         </button>
@@ -11,30 +11,37 @@
 
     <div class="visitas-list">
 
-        <div class="visita-card"
-             *ngFor="let visita of proximasVisitas">
+        <div class="visitas-list">
+          @for (visita of visitas(); track visita.idVisita) {
+            <div class="visita-card">
+              <div class="data">
+                {{ visita.dataAgendada }}
+              </div>
 
-            <div class="horario">
-                {{ visita.horario }}
-            </div>
-
-            <div class="cliente-icon">
+              <div class="cliente-icon">
                 <i class="fa-solid"
-                   [ngClass]="obterIconeCliente(visita.tipoVisita)">
+                  [ngClass]="obterIconeCliente(visita.tipoVisita)">
                 </i>
-            </div>
+              </div>
 
-            <div class="dados">
+              <div class="dados">
                 <span class="cliente">
-                    {{ visita.nomeCliente }}
+                  {{ obterNomeCliente(visita.idCliente) }}
                 </span>
 
                 <span class="descricao">
-                    {{ visita.descricao }}
+                  {{ visita.observacoesVisita ?? 'Nenhuma observação para essa visita' }}
                 </span>
+              </div>
             </div>
+          } @empty {
+            <div class="empty-state">
+              <i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i>
+              <p>Nenhuma visita agendada para os próximos dias</p>
+            </div>
+          }
 
-            <button class="btn-tipo"
+            <!-- <button class="btn-tipo"
                     [ngClass]="obterClasseBotao(visita.tipoVisita)"
                     (click)="abrirVisita(visita.id)">
 
@@ -42,10 +49,10 @@
                    [ngClass]="obterIconeAcao(visita.tipoVisita)">
                 </i>
 
-            </button>
+            </button> -->
 
         </div>
 
     </div>
 
-</div> -->
+</div>
